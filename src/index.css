@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f5f7fb;
+  color: #202b3c;
+}
+
+.navbar {
+  display: flex;
+  gap: 24px;
+  padding: 18px 6%;
+  background: #172b4d;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-link.active {
+  color: #83d6ff;
+}
+
+.page {
+  width: min(1100px, 92%);
+  margin: 32px auto;
+}
+
+h1 {
+  margin-bottom: 28px;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.balance-card {
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #172b4d12;
+}
+
+.balance-card h3 {
+  margin-top: 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #e7eaf0;
+}
+
+th {
+  background: #edf2f8;
+}
+
+.expense-form {
+  display: grid;
+  gap: 18px;
+  max-width: 600px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+}
+
+.expense-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cbd3df;
+  border-radius: 7px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid #2878c8;
+  outline-offset: 2px;
+}
+
+fieldset {
+  display: grid;
+  gap: 12px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+small {
+  color: #c62828;
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  background: #1769aa;
+  color: white;
+  border: none;
+}
+
+button[type="button"] {
+  background: #68778b;
+}
+
+@media (max-width: 600px) {
+  .page {
+    margin: 20px auto;
+  }
+
+  .navbar {
+    padding: 16px 4%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .expense-form {
+    padding: 16px;
+  }
+}
