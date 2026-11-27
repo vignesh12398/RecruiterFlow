@@ -4,44 +4,33 @@ A React and TypeScript application for tracking shared trip expenses, splitting 
 
 ## Features
 
-- View trip expenses and member balances.
-- Add expenses with description, amount, date, payer, and category.
-- Support three split methods:
-  - **Equal:** Divides the amount equally among selected members.
-  - **Exact:** Assigns specific amounts to individual members.
-  - **Percentage:** Distributes the expense using percentage allocations.
-- Filter expenses by category.
+- View trip expenses and individual member balances.
+- Add expenses with description, amount, payer, date and category.
+- Support equal, exact-amount and percentage-based splits.
+- Filter expenses by category and view the filtered total.
 - Delete expenses with confirmation.
-- Persist expense data using browser LocalStorage.
-- Responsive interface.
+- Persist data using browser LocalStorage, with sample-data fallback.
+- Responsive interface and accessible form labels.
 
 ## Tech Stack
 
-- React
-- TypeScript (strict mode)
-- Redux Toolkit
-- React Router
-- Vite
-- Vitest
-- React Testing Library
+- React, TypeScript (strict mode), Vite
+- Redux Toolkit and React Router
+- Vitest and React Testing Library
+- ESLint with typescript-eslint
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js
-- npm
-
-### Installation
+**Prerequisites:** Node.js and npm.
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/vignesh12398/RecruiterFlow.git
 cd RecruiterFlow
 npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+Open the local URL provided by Vite.
 
 ## Available Scripts
 
@@ -52,26 +41,23 @@ Open the local URL displayed by Vite in your browser.
 | `npm run typecheck` | Check TypeScript types |
 | `npm run lint` | Run ESLint |
 | `npm run test` | Run automated tests |
-| `npm run preview` | Preview production build |
 
 ## Implementation Decisions
 
-- Monetary values are stored as integer paise to avoid floating-point calculation errors.
-- Equal splits distribute remaining paise in the selected-member order.
-- Percentage splits use the largest-remainder method, with member ID as the tie-breaker.
-- Member balances are calculated from the amount paid and each member's share.
-- Expense data is persisted in LocalStorage, with sample data used when no valid saved data is available.
+1. **State management:** Redux Toolkit stores members and expenses because they are shared across pages. Form inputs and category filters use local component state because they are component-specific.
+2. **Money calculations:** Monetary values are stored as integer paise to avoid floating-point precision errors. Equal splits distribute remainder paise in selected-member order. Percentage splits use the largest-remainder method, with member ID as the tie-breaker.
+3. **Persistence and separation of logic:** LocalStorage is loaded during store initialization and updated through a Redux subscription. Splitting, balance calculation, money parsing and validation are standalone TypeScript functions, making them easier to test independently.
 
 ## Testing
 
-Automated tests cover split calculations, balance calculations, validation, and expense form behavior.
+Automated tests cover validation, split calculations, balance calculations and expense form behavior.
 
-Current verification:
-- 12 automated tests passing.
-- TypeScript typecheck passing.
-- ESLint passing.
-- Production build successful.
+Latest verification: 12 tests passing, TypeScript typecheck passing, ESLint passing and production build successful.
+
+## Incomplete Work and Future Improvements
+
+No core assignment requirements are intentionally left unfinished. With one additional day, I would expand edge-case and accessibility test coverage, improve the mobile expense-table experience and add more robust error feedback for storage failures.
 
 ## AI Assistance
 
-AI assistance was used for implementation guidance, debugging, and test development. The application was also manually tested in the browser, including expense creation, all three split methods, filtering, deletion, and LocalStorage persistence.
+AI assistance was used for implementation guidance, debugging and test development. I reviewed the suggestions, ran automated tests and manually tested the application's main workflows.

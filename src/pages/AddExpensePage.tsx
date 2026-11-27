@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
@@ -14,6 +15,14 @@ const categories: Category[] = [
   "Other",
 ];
 
+function isCategory(value: string): value is Category {
+  return categories.some((item) => item === value);
+}
+
+function isSplitType(value: string): value is Split["type"] {
+  return ["equal", "exact", "percent"].some((item) => item === value);
+}
+
 export default function AddExpensePage() {
   const { members } = useAppSelector((state) => state.expenses);
   const dispatch = useAppDispatch();
@@ -26,7 +35,7 @@ export default function AddExpensePage() {
   const [category, setCategory] = useState<Category>("Food");
   const [splitType, setSplitType] = useState<Split["type"]>("equal");
   const [selectedMembers, setSelectedMembers] = useState<string[]>(
-    members.map((member) => member.id)
+    members.map((member) => member.id),
   );
   const [shares, setShares] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -37,7 +46,7 @@ export default function AddExpensePage() {
     setSelectedMembers((current) =>
       current.includes(id)
         ? current.filter((memberId) => memberId !== id)
-        : [...current, id]
+        : [...current, id],
     );
   }
 
@@ -55,7 +64,7 @@ export default function AddExpensePage() {
           Object.entries(shares).map(([id, value]) => [
             id,
             parseMoney(value) ?? 0,
-          ])
+          ]),
         ),
       };
     } else {
@@ -65,7 +74,7 @@ export default function AddExpensePage() {
           Object.entries(shares).map(([id, value]) => [
             id,
             value.trim() === "" ? 0 : Number(value),
-          ])
+          ]),
         ),
       };
     }
@@ -159,9 +168,12 @@ export default function AddExpensePage() {
           Category
           <select
             value={category}
-            onChange={(event) =>
-              setCategory(event.target.value as Category)
-            }
+            onChange={(event) => {
+              const value = event.target.value;
+              if (isCategory(value)) {
+                setCategory(value);
+              }
+            }}
           >
             {categories.map((item) => (
               <option key={item} value={item}>
@@ -176,16 +188,19 @@ export default function AddExpensePage() {
           <legend>Split method</legend>
           <select
             value={splitType}
-            onChange={(event) =>
-              setSplitType(event.target.value as Split["type"])
-            }
+            onChange={(event) => {
+              const value = event.target.value;
+              if (isSplitType(value)) {
+                setSplitType(value);
+              }
+            }}
           >
             <option value="equal">Equal split</option>
             <option value="exact">Exact amounts</option>
             <option value="percent">Percentage split</option>
           </select>
         </fieldset>
-              
+
         {splitType === "equal" && (
           <fieldset>
             <legend>Split between</legend>
@@ -213,7 +228,7 @@ export default function AddExpensePage() {
                 <input
                   type="number"
                   min="0"
-                  step={splitType === "exact" ? "0.01" : "0.01"}
+                  step="0.01"
                   value={shares[member.id] ?? ""}
                   onChange={(event) =>
                     setShares((current) => ({

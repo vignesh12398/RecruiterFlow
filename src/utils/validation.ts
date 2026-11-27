@@ -48,16 +48,16 @@ export function validateExpense(
   }
 
   const categories: Category[] = [
-    "Food",
-    "Travel",
-    "Stay",
-    "Activities",
-    "Other",
-  ];
+  "Food",
+  "Travel",
+  "Stay",
+  "Activities",
+  "Other",
+];
 
-  if (!categories.includes(form.category as Category)) {
-    errors.category = "Select a valid category";
-  }
+if (!categories.some((category) => category === form.category)) {
+  errors.category = "Select a valid category";
+}
 
   const amountPaise = Math.round(amount * 100);
 

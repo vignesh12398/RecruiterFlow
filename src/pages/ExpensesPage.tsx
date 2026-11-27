@@ -17,20 +17,34 @@ const categories: Category[] = [
   "Other",
 ];
 
+function getSuccessMessage(state: unknown): string {
+  if (
+    typeof state === "object" &&
+    state !== null &&
+    "message" in state &&
+    typeof state.message === "string"
+  ) {
+    return state.message;
+  }
+
+  return "";
+}
+
 export default function ExpensesPage() {
   const { members, expenses } = useAppSelector((state) => state.expenses);
   const dispatch = useAppDispatch();
   const location = useLocation();
 
   const [filter, setFilter] = useState("All");
-  const [message, setMessage] = useState(
-    (location.state as { message?: string } | null)?.message ?? ""
+  const [message, setMessage] = useState(() =>
+    getSuccessMessage(location.state),
   );
 
   useEffect(() => {
     if (message) {
       const timer = window.setTimeout(() => setMessage(""), 3000);
       window.history.replaceState({}, document.title);
+
       return () => window.clearTimeout(timer);
     }
   }, [message]);
@@ -43,7 +57,7 @@ export default function ExpensesPage() {
 
   const total = filteredExpenses.reduce(
     (sum, expense) => sum + expense.amount,
-    0
+    0,
   );
 
   function handleDelete(id: string) {
@@ -109,16 +123,17 @@ export default function ExpensesPage() {
               <tbody>
                 {filteredExpenses.map((expense) => {
                   const payer = members.find(
-                    (member) => member.id === expense.paidBy
+                    (member) => member.id === expense.paidBy,
                   );
                   const shares = calculateShares(expense);
+                  const splitCount = Object.keys(shares).length;
 
-                  const splitText = Object.entries(shares)
-                    .map(([id, amount]) => {
-                      const member = members.find((item) => item.id === id);
-                      return `${member?.name ?? id}: ${formatMoney(amount)}`;
-                    })
-                    .join(", ");
+                  const splitText =
+                    expense.split.type === "equal"
+                      ? `Equally, ${splitCount} people`
+                      : expense.split.type === "exact"
+                        ? `Exact amounts, ${splitCount} people`
+                        : `Percentage, ${splitCount} people`;
 
                   return (
                     <tr key={expense.id}>
